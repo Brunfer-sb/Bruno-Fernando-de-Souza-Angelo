@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Angelo | Analista de Dados & BI</title>
+<meta name="description" content="Portfólio de Bruno Angelo: dashboards em Power BI, SQL e modelagem de dados para transformar dados brutos em decisões.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F5F8;
+    --white:#FFFFFF;
+    --ink:#0E1B2C;
+    --ink-2:#1B2D45;
+    --slate:#51607A;
+    --line:#D5DBE5;
+    --yellow:#F2C811;
+    --yellow-deep:#C79F00;
+    --teal:#0B7A75;
+    --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+    --text:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+    --wrap:1120px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--yellow-deep);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(var(--wrap),100% - 2.5rem);margin-inline:auto}
+  h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:-.02em}
+  p{margin:0}
+
+  /* Header */
+  .top{position:sticky;top:0;z-index:20;background:rgba(243,245,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:var(--display);font-weight:800;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+  .brand i{width:14px;height:22px;background:var(--yellow);border-radius:2px;display:block;box-shadow:8px 6px 0 -2px var(--ink)}
+  .brand span{margin-left:.4rem}
+  nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;font-size:.95rem;font-weight:500}
+  nav a{text-decoration:none;color:var(--slate);padding:.3rem 0;border-bottom:2px solid transparent}
+  nav a:hover{color:var(--ink);border-color:var(--yellow)}
+
+  /* Hero */
+  .hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(2.5rem,6vw,4.5rem)}
+  .hero h1{font-size:clamp(2.6rem,7.2vw,5.6rem);font-weight:800;max-width:15ch}
+  .hero h1 mark{background:linear-gradient(transparent 62%,var(--yellow) 62% 92%,transparent 92%);color:inherit;padding:0 .05em}
+  .hero p.lead{font-size:clamp(1.1rem,2vw,1.3rem);color:var(--slate);max-width:52ch;margin-top:1.6rem}
+  .hero p.lead strong{color:var(--ink);font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:1rem;border:2px solid var(--ink);transition:transform .15s,background .15s}
+  .btn.primary{background:var(--ink);color:var(--white)}
+  .btn.primary:hover{background:var(--ink-2);transform:translateY(-2px)}
+  .btn.ghost{background:transparent}
+  .btn.ghost:hover{background:var(--white);transform:translateY(-2px)}
+
+  /* Section titles */
+  section{padding:clamp(3rem,7vw,5.5rem) 0}
+  .sec-head{max-width:60ch;margin-bottom:2.2rem}
+  .sec-head h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700}
+  .sec-head p{color:var(--slate);margin-top:.9rem}
+
+  /* Viewer */
+  .stage-sec{background:var(--ink);color:var(--white)}
+  .stage-sec .sec-head p{color:#A9B6CB}
+  .viewer{display:grid;grid-template-columns:260px 1fr;gap:1.6rem;align-items:start}
+  .tabs{display:flex;flex-direction:column;gap:.5rem}
+  .tab{all:unset;box-sizing:border-box;cursor:pointer;padding:.9rem 1rem;border-radius:10px;border:1px solid #2A3E5C;display:grid;gap:.15rem;transition:background .15s,border-color .15s}
+  .tab b{font-family:var(--display);font-size:1.1rem;font-weight:700}
+  .tab small{color:#A9B6CB;font-size:.85rem}
+  .tab:hover{background:#15273E}
+  .tab[aria-selected="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .tab[aria-selected="true"] small{color:#3B3200}
+  .tab:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+
+  .screen{background:#0A1422;border:1px solid #2A3E5C;border-radius:14px;overflow:hidden}
+  .screen-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .9rem;border-bottom:1px solid #2A3E5C;font-size:.88rem;color:#A9B6CB}
+  .screen-bar button{all:unset;cursor:pointer;color:var(--white);padding:.3rem .7rem;border:1px solid #3A5170;border-radius:6px;font-size:.85rem}
+  .screen-bar button:hover{background:#15273E}
+  .screen-bar button:focus-visible{outline:2px solid var(--yellow)}
+  .frame{position:relative;aspect-ratio:16/9;background:#0A1422}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1.5rem;gap:.7rem;color:#A9B6CB}
+  .empty strong{font-family:var(--display);color:var(--white);font-size:1.3rem}
+  .empty code{background:#15273E;color:var(--yellow);padding:.15rem .45rem;border-radius:4px;font-size:.9rem}
+
+  .info{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;margin-top:1.6rem;padding:0 .2rem}
+  .info h3{font-size:1.5rem;margin-bottom:.6rem}
+  .info p{color:#C3CEDF}
+  .info ul{margin:0;padding:0;list-style:none;display:grid;gap:.45rem;color:#C3CEDF;font-size:.97rem}
+  .info li{padding-left:1.2rem;position:relative}
+  .info li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:.5rem;background:var(--yellow);border-radius:1px}
+  .stack{margin-top:1rem;font-size:.9rem;color:#A9B6CB}
+
+  /* Sobre */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+  .about p+p{margin-top:1rem}
+  .about p{max-width:58ch}
+  .results{display:grid;gap:1.6rem}
+  .result{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:1.3rem 1.4rem}
+  .result h3{font-size:1.15rem;margin-bottom:.2rem}
+  .result .ctx{color:var(--slate);font-size:.92rem;margin-bottom:1rem}
+  .bar{display:grid;grid-template-columns:3.2rem 1fr 4.6rem;align-items:center;gap:.7rem;font-size:.92rem;margin-top:.45rem}
+  .bar .track{height:12px;background:#E6EAF0;border-radius:6px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:6px}
+  .bar.antes .fill{background:#9AA8BE}
+  .bar.depois .fill{background:var(--yellow)}
+  .bar b{text-align:right;font-variant-numeric:tabular-nums}
+
+  /* Trajetória */
+  .path{background:var(--white);border-block:1px solid var(--line)}
+  .timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .timeline li{display:grid;grid-template-columns:190px 1fr;gap:1.5rem;padding:1.5rem 0;border-top:1px solid var(--line)}
+  .timeline li:last-child{border-bottom:1px solid var(--line)}
+  .when{color:var(--slate);font-weight:500;font-size:.95rem}
+  .timeline h3{font-size:1.3rem;margin-bottom:.4rem}
+  .timeline p{color:var(--slate);max-width:62ch}
+
+  /* Ferramentas */
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+  .tool{border-left:4px solid var(--yellow);background:var(--white);padding:1rem 1.2rem;border-radius:0 10px 10px 0}
+  .tool h3{font-size:1.1rem;margin-bottom:.35rem}
+  .tool p{font-size:.95rem;color:var(--slate)}
+  .certs{margin-top:2rem;color:var(--slate)}
+  .certs b{color:var(--ink)}
+
+  /* Contato */
+  .contact{background:var(--yellow)}
+  .contact .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:end}
+  .contact h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:800;max-width:14ch}
+  .contact ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;font-size:1.1rem;font-weight:500}
+  .contact a{text-underline-offset:4px;text-decoration-thickness:2px}
+  .contact a:hover{background:var(--ink);color:var(--white);text-decoration:none}
+  footer{padding:1.5rem 0;font-size:.88rem;color:var(--slate)}
+
+  /* Responsivo */
+  @media (max-width:880px){
+    .viewer{grid-template-columns:1fr}
+    .tabs{flex-direction:row;overflow-x:auto;padding-bottom:.3rem;scroll-snap-type:x proximity}
+    .tab{min-width:170px;scroll-snap-align:start}
+    .info,.about,.contact .wrap{grid-template-columns:1fr}
+    .timeline li{grid-template-columns:1fr;gap:.3rem}
+    nav ul{gap:1rem;font-size:.88rem}
+    .brand span{display:none}
+  }
+  @media (max-width:520px){nav li:nth-child(3){display:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Bruno Angelo, início"><i></i><span>Bruno Angelo</span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#dashboards">Dashboards</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#trajetoria">Trajetória</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Dados brutos viram <mark>decisão</mark> em uma tela.</h1>
+      <p class="lead"><strong>Analista de Dados & BI.</strong> Construo painéis em Power BI com modelagem limpa, DAX e SQL. Vim da operação de estoque, então sei de onde os números saem e o que o time precisa enxergar.</p>
+      <div class="cta">
+        <a class="btn primary" href="#dashboards">Explorar os dashboards</a>
+        <a class="btn ghost" href="#contato">Falar comigo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage-sec" id="dashboards">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Dashboards interativos</h2>
+        <p>Escolha um projeto e use os filtros direto no painel: clique nos gráficos para recalcular todos os indicadores.</p>
+      </div>
+
+      <div class="viewer">
+        <div class="tabs" role="tablist" aria-label="Projetos" id="tabs"></div>
+        <div>
+          <div class="screen">
+            <div class="screen-bar">
+              <span id="screen-title"></span>
+              <button type="button" id="fs">Tela cheia</button>
+            </div>
+            <div class="frame" id="frame"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap about">
+      <div>
+        <div class="sec-head" style="margin-bottom:1.4rem"><h2>Quem está por trás dos painéis</h2></div>
+        <p>Comecei como jovem aprendiz na DHL Supply Chain e passei mais de seis anos em operações de estoque, até chegar a analista. Lá aprendi a trabalhar com SAP, indicadores de acuracidade e rotina de inventário.</p>
+        <p>Hoje atuo na gestão de estoque da MWM e direciono minha carreira para BI e dados: Power BI, SQL, Python e modelagem. Cursando Análise e Desenvolvimento de Sistemas.</p>
+        <p>Gosto de painéis que respondem a pergunta do gestor em poucos segundos, com números que ele consegue confiar.</p>
+      </div>
+      <div class="results">
+        <article class="result">
+          <h3>Acuracidade de inventário na DHL</h3>
+          <p class="ctx">Conta Hugo Boss, com SAP</p>
+          <div class="bar antes"><span>Antes</span><div class="track"><div class="fill" style="width:82%"></div></div><b>82%</b></div>
+          <div class="bar depois"><span>Depois</span><div class="track"><div class="fill" style="width:96.83%"></div></div><b>96,83%</b></div>
+        </article>
+        <article class="result">
+          <h3>Acuracidade SAP x WAMAS na MWM</h3>
+          <p class="ctx">Em 8 meses, com automação em Python</p>
+          <div class="bar antes"><span>Antes</span><div class="track"><div class="fill" style="width:84%"></div></div><b>84%</b></div>
+          <div class="bar depois"><span>Depois</span><div class="track"><div class="fill" style="width:98.31%"></div></div><b>98,31%</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="path" id="trajetoria">
+    <div class="wrap">
+      <div class="sec-head"><h2>Trajetória</h2></div>
+      <ol class="timeline">
+        <li>
+          <div class="when">Jan/2028 (previsão)</div>
+          <div><h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3><p>Formação em andamento, com foco em banco de dados, programação e desenvolvimento de sistemas.</p></div>
+        </li>
+        <li>
+          <div class="when">Nov/2025 até hoje</div>
+          <div><h3>Analista de Gestão de Estoque, MWM Motores e Geradores</h3><p>Conciliação de estoque entre SAP e WAMAS, automações em Python (Pandas e PyAutoGUI), consultas em Oracle e acompanhamento de indicadores.</p></div>
+        </li>
+        <li>
+          <div class="when">Jan/2019 a Mai/2025</div>
+          <div><h3>Jovem aprendiz a Analista, DHL Supply Chain</h3><p>Controle de inventário, análise de divergências e recuperação da acuracidade em conta de varejo de moda.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="ferramentas">
+    <div class="wrap">
+      <div class="sec-head"><h2>Ferramentas</h2></div>
+      <div class="tools">
+        <div class="tool"><h3>Power BI</h3><p>Power Query, modelagem de dados, DAX, temas e navegação por páginas.</p></div>
+        <div class="tool"><h3>SQL</h3><p>SQL Server e T-SQL: consultas, joins, CTEs e tratamento de dados na origem.</p></div>
+        <div class="tool"><h3>Excel</h3><p>Análises, tabelas dinâmicas e bases de apoio para os painéis.</p></div>
+        <div class="tool"><h3>SAP e Blue Yonder</h3><p>Rotinas de estoque, extração e conciliação de dados operacionais.</p></div>
+        <div class="tool"><h3>Python</h3><p>Pandas e automação de rotinas. Em evolução constante.</p></div>
+      </div>
+      <p class="certs"><b>Certificações:</b> Power BI, SQL Avançado, CSCS.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="wrap">
+      <h2>Tem dados e precisa de respostas?</h2>
+      <ul>
+        <li><a href="mailto:bruno.fernando3842@gmail.com">bruno.fernando3842@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/bruno-angelo-51a17819b" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="tel:+5511975834836">(11) 97583-4836</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Bruno Fernando de Souza Angelo, Analista de Dados & BI. <span id="ano"></span></div>
+</footer>
+
+<script>
+/* ==========================================================
+   COMO INCORPORAR SEUS DASHBOARDS
+   1. No Power BI Service: Arquivo > Incorporar relatório > Publicar na Web (público)
+   2. Copie o link (não o código inteiro) e cole em "embedUrl" abaixo.
+      Exemplo: "https://app.powerbi.com/view?r=eyJrIjoi..."
+   3. Deixe "" para mostrar o aviso de "painel em breve".
+   ========================================================== */
+const PROJETOS = [
+  {
+    id: "vendas",
+    nome: "Vendas",
+    resumo: "Loja de eletrônicos, 4 páginas",
+    embedUrl: "",
+    titulo: "Dashboard de Vendas | Performance Comercial",
+    descricao: "Acompanha o desempenho comercial de uma loja de eletrônicos em quatro páginas: visão geral, análise por marca e produto, devoluções e navegação por ícones. Os filtros de Ano, Período, Continente e País recalculam tudo ao mesmo tempo.",
+    indicadores: [
+      "Faturamento, lucro, vendas e margem contra o ano anterior",
+      "Vendas por tipo de loja (física e online)",
+      "Árvore de decomposição por marca, tipo e produto",
+      "Devoluções: faturamento perdido e % por mês, continente e marca"
+    ],
+    ferramentas: "Power BI (Power Query, modelagem e DAX)"
+  },
+  {
+    id: "comercial",
+    nome: "Comercial",
+    resumo: "Vendas em uma única tela",
+    embedUrl: "",
+    titulo: "Dashboard Comercial | Performance de Vendas",
+    descricao: "Mostra em uma tela o que foi vendido, por quem, para onde e como isso evoluiu. Filtros por Produto, Marca, Cliente e País recalculam todos os indicadores.",
+    indicadores: [
+      "Faturamento total e produto mais vendido",
+      "Faturamento e quantidade por mês (jun/2017 a ago/2019)",
+      "Vendas por marca",
+      "Faturamento por continente"
+    ],
+    ferramentas: "Power BI (Power Query, modelagem e DAX)"
+  },
+  {
+    id: "financeiro",
+    nome: "Financeiro",
+    resumo: "Receita, custos e resultado",
+    embedUrl: "",
+    titulo: "Dashboard Financeiro | Receita, Custos e Resultado",
+    descricao: "Mostra quanto entrou, quanto saiu, quanto sobrou e por onde o dinheiro se movimenta. Os dados vêm de um banco SQL Server, tratados no Power Query. O filtro por banco funciona ao clicar no logo da instituição.",
+    indicadores: [
+      "Receita, despesas, impostos, lucro e margem",
+      "Lucro mensal de janeiro a dezembro",
+      "Análise por banco: Nubank, Safra, Santander, Bradesco e Itaú",
+      "Transações, participação do PIX e margem por cidade"
+    ],
+    ferramentas: "Power BI (Power Query, modelagem e DAX) e SQL Server"
+  },
+  {
+    id: "rh",
+    nome: "RH",
+    resumo: "People Analytics",
+    embedUrl: "",
+    titulo: "Dashboard de RH | People Analytics",
+    descricao: "Acompanha contratações, funcionários ativos, rotatividade e distribuição da equipe por perfil e região. Dados de um banco SQL Server, tratados no Power Query e consolidados em um só modelo.",
+    indicadores: [
+      "Contratações com tendência, ativos e demissões",
+      "Taxa de turnover de 7,26%",
+      "Média salarial de R$ 6.708,44",
+      "Distribuição por cidade, gênero, área e cargo"
+    ],
+    ferramentas: "Power BI (Power Query, modelagem e DAX) e SQL Server"
+  }
+];
+
+const tabs = document.getElementById("tabs");
+const frame = document.getElementById("frame");
+const info = document.getElementById("info");
+const screenTitle = document.getElementById("screen-title");
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function mostrar(i){
+  const p = PROJETOS[i];
+  tabs.querySelectorAll(".tab").forEach((t,idx)=>{
+    t.setAttribute("aria-selected", idx===i ? "true" : "false");
+    t.tabIndex = idx===i ? 0 : -1;
+  });
+  screenTitle.textContent = p.titulo;
+  if(p.embedUrl){
+    frame.innerHTML = '<iframe title="'+esc(p.titulo)+'" src="'+esc(p.embedUrl)+'" allowfullscreen="true" loading="lazy"></iframe>';
+  } else {
+    frame.innerHTML = '<div class="empty"><strong>Painel em breve</strong><span>Para exibir aqui, cole o link do Power BI em <code>embedUrl</code> do projeto "'+esc(p.nome)+'".</span></div>';
+  }
+  info.innerHTML =
+    '<div><h3>'+esc(p.titulo)+'</h3><p>'+esc(p.descricao)+'</p><p class="stack">Ferramentas: '+esc(p.ferramentas)+'</p></div>'+
+    '<ul>'+p.indicadores.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
+}
+
+PROJETOS.forEach((p,i)=>{
+  const b = document.createElement("button");
+  b.className = "tab"; b.type = "button"; b.setAttribute("role","tab");
+  b.innerHTML = "<b>"+esc(p.nome)+"</b><small>"+esc(p.resumo)+"</small>";
+  b.addEventListener("click",()=>mostrar(i));
+  b.addEventListener("keydown",e=>{
+    const n = PROJETOS.length; let j = null;
+    if(e.key==="ArrowDown"||e.key==="ArrowRight") j=(i+1)%n;
+    if(e.key==="ArrowUp"||e.key==="ArrowLeft") j=(i-1+n)%n;
+    if(j!==null){e.preventDefault();mostrar(j);tabs.children[j].focus();}
+  });
+  tabs.appendChild(b);
+});
+
+document.getElementById("fs").addEventListener("click",()=>{
+  const el = frame.querySelector("iframe") || frame;
+  (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);
+});
+
+document.getElementById("ano").textContent = "© " + new Date().getFullYear();
+mostrar(0);
+</script>
+</body>
+</html>
